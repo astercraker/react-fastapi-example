@@ -95,6 +95,15 @@ La API equivalente es `GET /api/stats/countries?days=30` (pide el mismo usuario 
 
 El país sale de la base gratuita DB-IP Lite, que se descarga al construir la imagen del backend. Para actualizarla basta con volver a publicar la imagen (cualquier push a `backend/**`).
 
+### Reporte de tráfico (GoAccess)
+
+`https://<dominio>/dashboard/logs` (o el enlace **Logs de tráfico** del dashboard, con la misma clave) muestra un reporte de GoAccess armado con los logs de Caddy: IPs con más peticiones y su país, rutas 404 (escáneres buscando `/wp-admin`, `/.env`…), códigos 401/403/500, bots, navegadores y tráfico por hora.
+
+- Lo genera el servicio `goaccess` ([goaccess/generate.sh](../goaccess/generate.sh)) **cada 10 minutos**: recargá la página para ver el último. Mientras no haya logs, la ruta responde 404.
+- GoAccess solo corre unos segundos por ciclo y tiene un tope de 256 MB de RAM (`mem_limit`).
+- Intervalo y zona horaria: `REPORT_INTERVAL` y `REPORT_TZ` en `docker-compose.prod.yml`.
+- Si algo no se ve: `docker compose ... logs --tail 20 goaccess`.
+
 ### Leer los logs de Caddy
 
 Los logs son JSON, una línea por petición. En el droplet, instalá `jq` una vez (`apt-get install -y jq`) y definí un alias:

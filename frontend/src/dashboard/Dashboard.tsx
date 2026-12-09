@@ -37,6 +37,25 @@ function GlobeIcon({ className }: { className?: string }) {
   );
 }
 
+function LogsIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M4 5h16M4 10h16M4 15h10M4 20h7" />
+      <circle cx="18" cy="18" r="3" />
+      <path d="m20.2 20.2 1.8 1.8" />
+    </svg>
+  );
+}
+
 function Panel({ children }: { children: React.ReactNode }) {
   return (
     <div
@@ -163,7 +182,17 @@ function Dashboard() {
             Dashboard
           </span>
         </div>
-        <ThemeToggle />
+        <div className="flex items-center gap-4">
+          <a
+            href="/dashboard/logs"
+            className="flex items-center gap-1.5 text-[14px] text-[var(--text)] hover:text-[var(--text-h)] transition-colors"
+            title="Reporte de GoAccess generado desde los logs de Caddy"
+          >
+            <LogsIcon className="w-4 h-4" />
+            Logs de tráfico
+          </a>
+          <ThemeToggle />
+        </div>
       </nav>
 
       <main className="flex-1 flex flex-col items-center gap-6 px-6 py-12">

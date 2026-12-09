@@ -38,12 +38,33 @@ services:
       - caddy_data:/data
       - caddy_config:/config
       - caddy_logs:/var/log/caddy
+      - goaccess_report:/srv/goaccess:ro
     depends_on:
       - frontend
       - backend
+    restart: unless-stopped
+
+  # Reporte HTML de tráfico (/dashboard/logs) generado cada 10 min a partir de
+  # los logs de Caddy. GoAccess corre unos segundos por ciclo y termina.
+  goaccess:
+    image: allinurl/goaccess:1.13.1
+    entrypoint: ["/bin/sh", "/generate.sh"]
+    environment:
+      - REPORT_INTERVAL=600
+      - REPORT_TZ=America/Mexico_City
+    volumes:
+      - ./goaccess/generate.sh:/generate.sh:ro
+      - caddy_logs:/logs:ro
+      - goaccess_report:/report
+      - goaccess_data:/data
+    # Tope por si un log enorme dispara el consumo: que lo corte a él y no
+    # al resto del droplet (1 GB de RAM).
+    mem_limit: 256m
     restart: unless-stopped
 
 volumes:
   caddy_data:
   caddy_config:
   caddy_logs:
+  goaccess_report:
+  goaccess_data:

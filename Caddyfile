@@ -62,6 +62,18 @@
 		reverse_proxy backend:8000
 	}
 
+	# Reporte de GoAccess (ver goaccess/generate.sh). Más específico que
+	# /dashboard*, así que Caddy lo evalúa primero.
+	handle /dashboard/logs* {
+		basicauth {
+			{$DASHBOARD_USER} {$DASHBOARD_PASS_HASH}
+		}
+		header Cache-Control "no-store"
+		root * /srv/goaccess
+		rewrite * /index.html
+		file_server
+	}
+
 	handle_path /dashboard* {
 		basicauth {
 			{$DASHBOARD_USER} {$DASHBOARD_PASS_HASH}
