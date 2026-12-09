@@ -27,6 +27,13 @@ resource "digitalocean_droplet" "this" {
     postgres_password   = var.postgres_password
     compose_args        = join(" ", [for f in var.compose_files : "-f ${f}"])
   })
+
+  # user_data solo corre al crear el droplet: cambiarlo no actualiza el
+  # servidor, solo forzaría recrearlo (y perder los datos de Postgres).
+  # Para aplicar cambios del script: terraform apply -replace=module.compute.digitalocean_droplet.this
+  lifecycle {
+    ignore_changes = [user_data]
+  }
 }
 
 resource "digitalocean_reserved_ip" "this" {

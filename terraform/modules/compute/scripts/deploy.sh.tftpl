@@ -43,7 +43,7 @@ ENV_EOF
 %{ endif }
 %{ if dashboard_pass_hash != "" }
 cat >> "${deploy_path}/.env" <<'ENV_EOF'
-DASHBOARD_PASS_HASH=${dashboard_pass_hash}
+DASHBOARD_PASS_HASH='${dashboard_pass_hash}'
 ENV_EOF
 %{ endif }
 %{ if postgres_password != "" }

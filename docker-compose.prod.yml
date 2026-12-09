@@ -6,6 +6,11 @@ services:
     volumes: !reset []
     ports: !reset []
     command: uvicorn app.main:app --host 0.0.0.0 --port 8000
+    environment:
+      # Confía en X-Forwarded-For para obtener la IP real del visitante. Es
+      # seguro porque en prod el backend no publica puertos (solo Caddy llega)
+      # y Caddy reemplaza el X-Forwarded-For que mande el cliente.
+      - FORWARDED_ALLOW_IPS=*
     restart: unless-stopped
 
   frontend:
@@ -32,6 +37,7 @@ services:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data
       - caddy_config:/config
+      - caddy_logs:/var/log/caddy
     depends_on:
       - frontend
       - backend
@@ -40,3 +46,4 @@ services:
 volumes:
   caddy_data:
   caddy_config:
+  caddy_logs:

@@ -64,3 +64,7 @@ Para detener:
 ```bash
 docker compose -f docker-compose.yml -f docker-compose.prod.yml down
 ```
+
+## Operación del servidor
+
+Para acceder al droplet creado con Terraform, ver los datos de Postgres (`psql` o un cliente gráfico vía túnel SSH), cambiar la contraseña del `/dashboard` o trabajar con Terraform desde otra máquina, ver [docs/operacion-servidor.md](docs/operacion-servidor.md).

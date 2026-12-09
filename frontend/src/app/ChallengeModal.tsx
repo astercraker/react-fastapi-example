@@ -5,10 +5,7 @@ import {
   type FormEvent,
   type RefObject,
 } from "react";
-
-const API_URL =
-  (import.meta.env.VITE_API_URL as string | undefined) ??
-  "http://localhost:8000";
+import { API_URL } from "../core/lib/api";
 
 type Status = "idle" | "submitting" | "success" | "error";
 

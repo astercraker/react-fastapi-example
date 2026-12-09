@@ -1,14 +1,27 @@
-import os
+import logging
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from sqlalchemy import create_engine, text
+from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
-app = FastAPI(title="react-fastapi-example", root_path="/api")
+from .db import engine, init_db
+from .visits import router as visits_router
 
-DATABASE_URL = os.environ.get("DATABASE_URL")
-engine = create_engine(DATABASE_URL) if DATABASE_URL else None
+logger = logging.getLogger(__name__)
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    try:
+        init_db()
+    except SQLAlchemyError:
+        logger.exception("No se pudieron crear las tablas al arrancar")
+    yield
+
+
+app = FastAPI(title="react-fastapi-example", root_path="/api", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
@@ -16,6 +29,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.include_router(visits_router)
 
 
 @app.get("/")
