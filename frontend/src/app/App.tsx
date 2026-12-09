@@ -115,6 +115,18 @@ function App() {
       <header className="board-header">
         <div className="board-wrap board-header-row">
           <div className="board-identity">
+            <svg
+              viewBox="0 0 32 32"
+              fill="none"
+              aria-hidden="true"
+              className="w-7 h-7 shrink-0 self-center text-[var(--board-accent)]"
+            >
+              <path
+                d="M5.5 7H17.5A9 9 0 0 1 17.5 25H12.5V7"
+                stroke="currentColor"
+                strokeWidth="3.5"
+              />
+            </svg>
             <span className="board-name">Domingo Trejo</span>
             <span className="board-role">Desarrollador Fullstack</span>
           </div>
